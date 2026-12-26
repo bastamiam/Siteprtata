@@ -244,9 +244,9 @@ const $=i=>document.getElementById(i), S='https://www.etsy.com/listing/';
 const PAYPAL='yaelle20@hotmail.com';
 let L='en',cat='all',cur;
 const T={en:{hand:"Assembled by hand",ship:" + delivery",ask:"Order here and I will tell you the delivery price before you pay.",sub:"Delivery: ",total:"Total: ",left:"In stock: ",out:"Sold out",less:"Remove one",more:"Add one",want:"Hello! I would like to order:",
-  need:'Write a short message first.',way:'Leave an e-mail, your Instagram or your Facebook so I can reply.',mail:'This e-mail address looks incomplete.',ok:'This is a preview: your message has not been sent. The form will work once the site is online.'},
+  need:'Write a short message first.',way:'Leave an e-mail, your Instagram or your Facebook so I can reply.',mail:'This e-mail address looks incomplete.',send:"Sending…",ok:"Thank you! Your message has been sent, I will reply soon.",ko:"Your message could not be sent. Try again, or write to me on Instagram: @the_purple_cat_crea."},
  fr:{hand:"Assemblé à la main",ship:" + livraison",ask:"Commande ici, je te donne le prix de la livraison avant que tu paies.",sub:"Livraison : ",total:"Total : ",left:"En stock : ",out:"Épuisé",less:"En retirer un",more:"En ajouter un",want:"Bonjour ! Je voudrais commander :",
-  need:"Écris d'abord un petit message.",way:'Laisse un e-mail, ton Instagram ou ton Facebook pour que je puisse te répondre.',mail:'Cette adresse e-mail semble incomplète.',ok:"Ceci est un aperçu : ton message n'a pas été envoyé. Le formulaire marchera une fois le site en ligne."}};
+  need:"Écris d'abord un petit message.",way:'Laisse un e-mail, ton Instagram ou ton Facebook pour que je puisse te répondre.',mail:'Cette adresse e-mail semble incomplète.',send:"Envoi en cours…",ok:"Merci ! Ton message est bien parti, je te réponds vite.",ko:"Ton message n'est pas parti. Réessaie, ou écris-moi sur Instagram : @the_purple_cat_crea."}};
 // Onglets : un onglet n'apparaît que s'il contient au moins une création
 const C=[['all','All','Tout'],['excl','Only here!','Exclu site !'],['best','Best sellers','Best-sellers'],['fav','Favourites','Coups de cœur'],['val',"Valentine's Day",'Saint-Valentin'],['east','Easter','Pâques'],['hall','Halloween','Halloween'],['xmas','Christmas','Noël'],['fairy','Fairy world','Monde féerique'],['jewel','Jewellery','Bijoux'],['key','Keychains','Porte-clés'],['resin','Jars and resin','Boîtes et résine'],['food','Tiny treats','Gourmandises']];
 // [photo, onglets, annonce Etsy, nom anglais, nom français, grande case, prix en euros, stock pour les exclus (0 = épuisé)]
@@ -281,25 +281,25 @@ const I=[
 ['magic-wand','fairy resin',1745112149,'Resin magic wand','Baguette magique en résine',0,18],
 ['mushroom-earrings','fairy jewel',1897706299,'Forest mushroom earrings','Boucles champignon des bois',0,15],
 // Exclu site : pas d'annonce Etsy (0), bouton Commander
-['x-cat','excl',0,'Purple cat earrings','Boucles chat violet',0,9.5,4],
+['x-cat','excl',0,'Purple cat earrings','Boucles chat violet',0,9.5,3],
 ['x-snail','excl',0,'Snail earrings','Boucles escargot',0,13.5,3],
-['x-candy','excl',0,'Gummy bear bag earrings','Boucles sachet de bonbons',0,10,6],
-['x-piano','excl',0,'Piano earrings','Boucles piano',0,10,2],
+['x-candy','excl',0,'Gummy bear bag earrings','Boucles sachet de bonbons',0,10,3],
+['x-piano','excl',0,'Piano earrings','Boucles piano',0,10,3],
 ['x-alien','excl',0,'Take me away UFO keychain','Porte-clés soucoupe volante',0,6,3],
-['x-orange','excl',0,'Orange slice earrings','Boucles tranche d’orange',0,10,4],
-['x-lime','excl',0,'Lime slice earrings','Boucles tranche de citron vert',0,10,7],
-['x-lollipop','excl',0,'Star lollipop earrings','Boucles sucette étoile',0,6,5],
-['x-blood','excl',0,'Blood bag keychain','Porte-clés poche de sang',0,10,53],
-['x-witch','excl',0,'Witch and cat earrings','Boucles sorcière et chat',0,9,2],
-['x-moon','excl',0,'Triple moon goddess earrings','Boucles déesse triple lune',0,9,4],
-['x-celtic','excl',0,'Celtic knot earrings','Boucles nœud celtique',0,10,8],
-['x-bowling','excl',0,'Bowling ball earrings','Boucles boule de bowling',0,7.4,11],
-['x-pool','excl',0,'Pool ball earrings','Boucles boule de billard',0,7.4,2],
-['x-tennis','excl',0,'Tennis racket earrings','Boucles raquette de tennis',0,10,15],
-['x-cassette','excl',0,'Cassette and mic earrings','Boucles cassette et micro',0,10,4],
-['x-ursa','excl',0,'Ursa Major ear climbers','Boucles montantes Grande Ourse',0,9.5,4],
-['x-mushroom','excl',0,'Red mushroom earrings','Boucles champignon rouge',0,7,8],
-['x-mahjong','excl',0,'Mahjong tile earrings','Boucles tuile de mahjong',0,6.5,1]];
+['x-orange','excl',0,'Orange slice earrings','Boucles tranche d’orange',0,10,3],
+['x-lime','excl',0,'Lime slice earrings','Boucles tranche de citron vert',0,10,3],
+['x-lollipop','excl',0,'Star lollipop earrings','Boucles sucette étoile',0,6,3],
+['x-blood','excl',0,'Blood bag keychain','Porte-clés poche de sang',0,10,3],
+['x-witch','excl',0,'Witch and cat earrings','Boucles sorcière et chat',0,9,3],
+['x-moon','excl',0,'Triple moon goddess earrings','Boucles déesse triple lune',0,9,3],
+['x-celtic','excl',0,'Celtic knot earrings','Boucles nœud celtique',0,10,3],
+['x-bowling','excl',0,'Bowling ball earrings','Boucles boule de bowling',0,7.4,3],
+['x-pool','excl',0,'Pool ball earrings','Boucles boule de billard',0,7.4,3],
+['x-tennis','excl',0,'Tennis racket earrings','Boucles raquette de tennis',0,10,3],
+['x-cassette','excl',0,'Cassette and mic earrings','Boucles cassette et micro',0,10,3],
+['x-ursa','excl',0,'Ursa Major ear climbers','Boucles montantes Grande Ourse',0,9.5,3],
+['x-mushroom','excl',0,'Red mushroom earrings','Boucles champignon rouge',0,7,3],
+['x-mahjong','excl',0,'Mahjong tile earrings','Boucles tuile de mahjong',0,6.5,3]];
 // Vrais avis Etsy, mot pour mot : [prénom, date en, date fr, texte en, texte fr (traduction Etsy), photo, avec l'accord de l'acheteur]
 // texte en vide : la version française d'Etsy est affichée dans les deux langues
 const R=[
@@ -339,7 +339,11 @@ const pick=l=>{lang(l);try{localStorage.setItem('pc-lang',l)}catch{}};
 $('en').onclick=()=>pick('en');$('fr').onclick=()=>pick('fr');
 $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),m=$('msg'),bad=(k,i)=>{m.className='w bad';m.textContent=T[L][k];$(i).focus()};
  if(!v('text'))return bad('need','text');if(!v('mail')&&!v('insta')&&!v('fb'))return bad('way','mail');
- if(v('mail')&&!/^\S+@\S+\.\S+$/.test(v('mail')))return bad('mail','mail');m.className='w';m.textContent=T[L].ok};
+ if(v('mail')&&!/^\S+@\S+\.\S+$/.test(v('mail')))return bad('mail','mail');
+ // Envoi par FormSubmit vers la boîte de la boutique
+ const go=$('f').querySelector('.btn'),end=(k,c)=>{m.className=c;m.textContent=T[L][k];go.disabled=false};if(go.disabled)return;go.disabled=true;m.className='w';m.textContent=T[L].send;
+ const o=$('topic').selectedOptions[0].dataset.fr,d={_subject:`Site The Purple Cat : ${o}${v('name')?' de '+v('name'):''}`,_template:'table',_captcha:'false','Prénom':v('name'),Sujet:o,Message:v('text'),Instagram:v('insta'),Facebook:v('fb')};if(v('mail'))d.email=v('mail');
+ fetch('https://formsubmit.co/ajax/yaelle20@hotmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(String(r.success)!='true')throw r.message;end('ok','w');$('text').value=''}).catch(e=>{console.warn(e);end('ko','w bad')})};
 const stars=c=>[0,1,2,3,4].map(i=>`<path transform="translate(${i*38+17} 17)" d="M0-16l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${c}"/>`).join('');$('stars').innerHTML=stars('#ffd66b');
 let l0=/^fr/i.test(navigator.language)?'fr':'en';try{l0=localStorage.getItem('pc-lang')||l0}catch{}
 lang(l0);
