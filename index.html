@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastien Avellan | Marketing et création de sites internet</title>
+<link rel="canonical" href="https://bastienavellan.pages.dev/">
+<meta property="og:url" content="https://bastienavellan.pages.dev/">
+<meta property="og:image" content="https://bastienavellan.pages.dev/img/partage.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3fa8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Bastien Avellan, étudiant en Bachelor commerce et marketing à Nancy : création de sites internet, de l'analyse du besoin à la mise en ligne.">
+<meta property="og:title" content="Bastien Avellan, marketing et création de sites internet">
+<meta property="og:description" content="Deux réalisations en ligne : la boutique The Purple Cat et la plateforme anti-gaspi Bastamiam.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1c3fa8;--deep:#10204f;--tint:#e4eafa;--line:#c5d0ee;--ink:#161d33}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(30px,3.5vw,48px);line-height:1.1;font-weight:800;color:var(--deep);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:17px;font-weight:700;color:var(--blue);margin-bottom:4px}
+p{max-width:58ch}ul{list-style:none;display:grid;gap:5px}
+li{padding-left:18px;position:relative}li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+img{display:block;width:100%;height:auto}a{color:var(--blue)}
+header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding:0 max(20px,3.5vw);border-bottom:1px solid var(--line);background:#fff}
+header b{font-size:20px;font-weight:800;color:var(--deep);margin-right:auto;padding:14px 0}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:60px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+nav button:hover{color:var(--blue)}nav button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
+:focus-visible{outline:3px solid #ffb020;outline-offset:-3px}
+section{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.txt{padding:clamp(24px,3vh,56px) clamp(24px,3vw,56px) clamp(24px,3vh,56px) max(20px,3.5vw);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,22px)}
+.pic{background:var(--tint);display:grid;place-items:center;padding:clamp(20px,2.6vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:700 16px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep);border-color:var(--deep)}.btn.alt{background:#fff;color:var(--blue)}.btn.alt:hover{background:var(--tint)}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.duo{position:relative;width:min(100%,calc((100vh - 130px)*1.5),900px);padding-bottom:5%}
+.win{width:92%;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px #10204f2e;background:#fff}
+.win::before{content:"";display:block;height:20px;background:radial-gradient(circle at 14px 10px,var(--line) 4px,transparent 4.5px),radial-gradient(circle at 28px 10px,var(--line) 4px,transparent 4.5px),#fff;border-bottom:1px solid var(--line)}
+.tel{position:absolute;right:0;bottom:0;width:22%;border:5px solid var(--deep);border-radius:20px;overflow:hidden;background:var(--deep);box-shadow:0 14px 30px #10204f40}
+.tel img{border-radius:14px}
+.stack2{position:relative;width:min(100%,calc((100vh - 145px)*1.22),860px);aspect-ratio:10/8}
+.stack2 .win{position:absolute;width:74%}.stack2 .win+.win{right:0;bottom:0}
+.wide{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px}.cols dl{gap:clamp(8px,1.4vh,16px)}.cols dt,.cols dd{line-height:1.4}
+.pane{background:var(--tint)}
+dl{display:grid;gap:clamp(10px,1.8vh,18px)}dt{font-weight:700;color:var(--deep)}
+.contact .txt{gap:20px}.mail{font-size:clamp(20px,2.5vw,32px);font-weight:800;overflow-wrap:anywhere}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(22px,2.6vw,38px);width:min(100%,460px);display:grid;gap:14px}
+@media(max-width:860px){section,.wide{grid-template-columns:minmax(0,1fr);flex:none}.txt{padding:28px 20px}.pic{padding:26px 20px 34px}header{gap:0;padding:0}header b{width:100%;padding:14px 20px 0}nav{width:100%;padding:0 6px}nav button{min-height:50px;padding:0 14px}.duo,.stack2{width:min(100%,620px)}html,body{height:auto}}
+</style>
+</head>
+<body>
+<header><b>Bastien Avellan</b>
+<nav role="tablist" aria-label="Rubriques">
+<button role="tab" data-t="accueil">Accueil</button><button role="tab" data-t="purple-cat">The Purple Cat</button><button role="tab" data-t="bastamiam">Bastamiam</button><button role="tab" data-t="parcours">Parcours</button><button role="tab" data-t="contact">Me contacter</button>
+</nav></header>
+
+<section role="tabpanel" id="p-accueil" aria-label="Accueil">
+  <div class="txt">
+    <h1>Marketing et création de sites internet</h1>
+    <p>Étudiant en Bachelor commerce et marketing à l'ECM Nancy, je conçois des sites de l'analyse du besoin à la mise en ligne : structure, textes, visuels, paiement et version mobile.</p>
+    <p><strong>Je recherche une alternance pour septembre 2027</strong> en marketing, communication ou web.</p>
+    <div class="go"><button class="btn" data-t="purple-cat">Voir mes réalisations</button><button class="btn alt" data-t="contact">Me contacter</button></div>
+  </div>
+  <div class="pic"><div class="stack2"><div class="win"><img src="img/chat-ordi.webp" width="1440" height="900" alt="Page d'accueil de The Purple Cat"></div><div class="win"><img src="img/basta-ordi.webp" width="1374" height="859" alt="Page d'accueil de Bastamiam"></div></div></div>
+</section>
+
+<section role="tabpanel" id="p-purple-cat" aria-label="The Purple Cat" hidden>
+  <div class="txt">
+    <h1>The Purple Cat</h1>
+    <div><h2>Le besoin</h2><p>Une créatrice de bijoux installée aux Pays-Bas vendait uniquement sur Etsy. Elle souhaitait sa propre vitrine et un canal de vente directe.</p></div>
+    <div><h2>La réalisation</h2><ul><li>Catalogue de 47 créations classées par catégorie</li><li>Panier, gestion du stock et paiement PayPal</li><li>Site bilingue, français et anglais</li><li>Photos retouchées et harmonisées</li><li>Hébergement sans abonnement</li></ul></div>
+    <div class="go"><a class="btn" href="https://thepurplecat.pages.dev/" target="_blank" rel="noopener">Visiter le site</a><button class="btn alt" data-t="bastamiam">Projet suivant</button></div>
+  </div>
+  <div class="pic"><div class="duo"><div class="win"><img src="img/chat-onglet.webp" width="1200" height="750" alt="Catalogue des créations par catégorie"></div><div class="tel"><img src="img/chat-tel-panier.webp" width="600" height="1298" alt="Panier sur téléphone"></div></div></div>
+</section>
+
+<section role="tabpanel" id="p-bastamiam" aria-label="Bastamiam" hidden>
+  <div class="txt">
+    <h1>Bastamiam</h1>
+    <div><h2>Le projet</h2><p>Une plateforme que j'ai créée pour revendre entre particuliers des produits alimentaires emballés et éviter le gaspillage. Ouverture des achats le 1er janvier 2027.</p></div>
+    <div><h2>La réalisation</h2><ul><li>Comptes utilisateurs et dépôt d'annonces</li><li>Recherche par catégorie, prix et ville</li><li>Paiement en ligne et envoi suivi</li><li>Espace dédié aux commerçants partenaires</li><li>Identité de marque et réseaux sociaux</li></ul></div>
+    <div class="go"><a class="btn" href="https://bastamiam.fr/" target="_blank" rel="noopener">Visiter le site</a><button class="btn alt" data-t="parcours">Voir mon parcours</button></div>
+  </div>
+  <div class="pic"><div class="duo"><div class="win"><img src="img/basta-ordi.webp" width="1374" height="859" alt="Page d'accueil de Bastamiam"></div><div class="tel"><img src="img/basta-tel.webp" width="485" height="992" alt="Bastamiam sur téléphone"></div></div></div>
+</section>
+
+<section role="tabpanel" id="p-parcours" class="wide" aria-label="Parcours" hidden>
+  <div class="txt">
+    <h1>Parcours</h1>
+    <div class="cols">
+      <div><h2>Expériences</h2><dl>
+        <div><dt>Fondateur de Bastamiam</dt><dd>Depuis 2026. Site, marque et communication</dd></div>
+        <div><dt>Alternance dans le commerce</dt><dd>Nancy, depuis novembre 2026</dd></div>
+        <div><dt>Alternance chez Cultura</dt><dd>Ajaccio, 2024-2026. Relation client, présentation des produits, stocks</dd></div>
+        <div><dt>Auchan Drive</dt><dd>Pérols et Ajaccio, 2023-2024. De livreur à gestionnaire des stocks</dd></div>
+      </dl></div>
+      <div><h2>Formation</h2><dl>
+        <div><dt>Bachelor Chargé de développement commercial</dt><dd>ECM Nancy, en cours</dd></div>
+        <div><dt>BTS Management commercial opérationnel</dt><dd>Ajaccio, 2024-2026</dd></div>
+        <div><dt>Cinéma et audiovisuel</dt><dd>École Travelling, Montpellier, 2021-2023. Montage et post-production</dd></div>
+        <div><dt>Baccalauréat, mention Bien</dt><dd>Philosophie et audiovisuel, 2021</dd></div>
+      </dl></div>
+    </div>
+    <p><strong>Langues :</strong> français, anglais scolaire (à l'aise à l'écrit). <strong>Outils :</strong> Canva, Pack Office, réseaux sociaux.</p>
+  </div>
+  <div class="txt pane">
+    <h1>Ce qui m'anime</h1>
+    <p>Curieux et travailleur, j'aime me confronter à des projets différents : après une boutique vitrine et une marketplace, je souhaite explorer d'autres formats, comme le catalogue photo pour des mannequins ou des photographes.</p>
+    <p>Mon passé en cinéma se retrouve dans mon travail : le cadrage, la lumière et l'harmonie des couleurs comptent autant que l'efficacité du site.</p>
+    <div><h2>Ma méthode</h2><ul><li>Analyser la cible, l'objectif et les contraintes</li><li>Organiser l'offre, rédiger les textes, choisir les visuels</li><li>Développer avec des outils d'intelligence artificielle, en validant chaque écran</li><li>Tester, publier, puis améliorer selon les retours</li></ul></div>
+  </div>
+</section>
+
+<section role="tabpanel" id="p-contact" class="contact" aria-label="Me contacter" hidden>
+  <div class="txt">
+    <h1>Me contacter</h1>
+    <p>Pour une alternance, un projet de site ou toute question, je vous réponds par e-mail.</p>
+    <a class="mail" href="mailto:bastien.avellan@gmail.com">bastien.avellan@gmail.com</a>
+    <div class="go"><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bastien.avellan@gmail.com" target="_blank" rel="noopener">Écrire avec Gmail</a><a class="btn alt" href="https://www.linkedin.com/in/bastien-avellan" target="_blank" rel="noopener">LinkedIn</a><button class="btn alt" id="copie" type="button">Copier l'adresse</button></div>
+  </div>
+  <div class="pic"><div class="card"><div><h2>Recherche</h2><p>Alternance en marketing, communication ou web</p></div><div><h2>Disponibilité</h2><p>Septembre 2027</p></div><div><h2>Secteur</h2><p>Nancy</p></div></div></div>
+</section>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('nav button')],ids=tabs.map(b=>b.dataset.t);
+const show=(t,push)=>{if(!ids.includes(t))t='accueil';for(const b of tabs){const on=b.dataset.t==t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.setAttribute('aria-controls','p-'+b.dataset.t);if(on){const n=b.parentElement;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}}
+ for(const i of ids)document.getElementById('p-'+i).hidden=i!=t;scrollTo(0,0);if(push)try{history.pushState(null,'','#'+t)}catch{}};
+const cur=()=>location.hash.slice(1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t,1)});
+document.querySelector('nav').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(tabs.indexOf(document.activeElement)+d+tabs.length)%tabs.length;show(ids[i],1);tabs[i].focus()};
+addEventListener('popstate',()=>show(cur()));addEventListener('hashchange',()=>show(cur()));
+const c=document.getElementById('copie');c.onclick=async()=>{try{await navigator.clipboard.writeText('bastien.avellan@gmail.com');c.textContent='Adresse copiée'}catch{c.textContent='bastien.avellan@gmail.com'}};
+show(cur());
+}
+</script>
+</body>
+</html>
