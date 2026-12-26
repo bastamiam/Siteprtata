@@ -196,6 +196,7 @@ form label{display:block;font-weight:800;margin-bottom:6px}
 form input,form textarea,form select{width:100%;min-height:50px;padding:11px 14px;border:2px solid #a988dc;border-radius:14px;background:#fff;color:var(--ink);font:16px/1.4 Nunito,sans-serif}
 form textarea{min-height:130px;resize:vertical}
 form small{font-size:14px}
+.send{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap;gap:10px}.send[hidden]{display:none!important}.send>*{min-height:46px;padding:8px 18px;border:2px solid var(--violet);border-radius:99px;background:#fff;color:var(--plum);font:800 16px/1.6 Nunito,sans-serif;text-decoration:none;cursor:pointer}.send>:hover{background:var(--pink)}
 #msg{font-weight:800;margin:0}
 #msg.bad{color:#a30f3e}
 @media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}.contact img{display:none}}
@@ -213,9 +214,9 @@ form small{font-size:14px}
     <div class="w"><label for="text" data-fr="Message">Message</label><textarea id="text"></textarea></div>
     <div><label for="insta">Instagram</label><input id="insta" placeholder="@" autocomplete="off"></div>
     <div><label for="fb">Facebook</label><input id="fb" autocomplete="off" placeholder="Your name or link" data-frp="Ton nom ou ton lien"></div>
-    <small class="w" data-fr="Instagram et Facebook sont facultatifs. Le bouton ouvre ta boîte mail avec ton message déjà écrit : il reste à appuyer sur Envoyer.">Instagram and Facebook are optional. The button opens your mailbox with your message already written: just press Send.</small>
-    <div class="w"><button class="btn" data-fr="Envoyer mon message">Send my message</button></div>
-    <p class="w" id="msg" role="status"></p>
+    <small class="w" data-fr="Instagram et Facebook sont facultatifs. Clique sur le bouton, choisis ta boîte mail, puis appuie sur Envoyer.">Instagram and Facebook are optional. Click the button, choose your mailbox, then press Send.</small>
+    <div class="w"><button class="btn" data-fr="Préparer mon message">Prepare my message</button></div>
+    <p class="w" id="msg" role="status"></p><div class="w send" id="ms" hidden></div>
   </form>
 </section>
 
@@ -254,7 +255,7 @@ footer small{width:100%;font-size:14px;color:#d9c8f5}
 <dialog id="ret" aria-labelledby="rt"><h2 id="rt" data-fr="Annuler ma commande">Cancel my order</h2><p data-fr="Pour une commande passée sur ce site.">For an order placed on this site.</p><form id="rf" novalidate>
 <div class="w"><label for="rn" data-fr="Ton nom">Your name</label><input id="rn" autocomplete="name"></div>
 <div class="w"><label for="ro" data-fr="Quels articles, et payés quand ?">Which items, and paid when?</label><textarea id="ro"></textarea></div>
-<div class="w"><button class="btn" data-fr="Confirmer l'annulation">Confirm cancellation</button></div><p class="w" id="rm" role="status"></p></form><button class="x" aria-label="Close">×</button></dialog>
+<div class="w"><button class="btn" data-fr="Confirmer l'annulation">Confirm cancellation</button></div><p class="w" id="rm" role="status"></p><div class="w send" id="rs" hidden></div></form><button class="x" aria-label="Close">×</button></dialog>
 <dialog id="bag" aria-labelledby="bt"><h2 id="bt" data-fr="Ton panier">Your basket</h2><p id="b0" data-fr="Ton panier est vide.">Your basket is empty.</p><ul id="bl"></ul>
 <div id="bf"><label for="zc" data-fr="Livraison">Delivery</label><select id="zc"><option value="9.35" data-fr="France">France</option><option value="9.35" data-fr="Belgique">Belgium</option><option value="4.65" data-fr="Pays-Bas">Netherlands</option><option value="" data-fr="Autre pays">Another country</option></select><p id="bs"></p><p id="bz"></p><a class="btn" id="zy" target="_blank" rel="noopener" data-fr="Payer avec PayPal">Pay with PayPal</a><small data-fr="Annulation possible dans les 24 heures. Détails en bas de page.">You can cancel within 24 hours. Details at the bottom of the page.</small><button class="btn" id="bo" data-fr="Commander">Order</button></div><button class="x" aria-label="Close">×</button></dialog>
 
@@ -265,9 +266,9 @@ const $=i=>document.getElementById(i), S='https://www.etsy.com/listing/';
 const PAYPAL='yaelle20@hotmail.com';
 let L='en',cat='all',cur;
 const T={en:{hand:"Assembled by hand",ship:" + delivery",ask:"Order here and I will tell you the delivery price before you pay.",sub:"Delivery: ",total:"Total: ",left:"In stock: ",out:"Sold out",less:"Remove one",more:"Add one",want:"Hello! I would like to order:",
-  need:'Write a short message first.',rname:"Add your name.",rwhat:"Tell me which items you want to cancel.",rsub:"Cancel my order",ok:"Your e-mail is ready: just press Send. Nothing opened? Write to yaelle20@hotmail.com."},
+  need:'Write a short message first.',rname:"Add your name.",rwhat:"Tell me which items you want to cancel.",rsub:"Cancel my order",ok:"Your message is ready. Choose your mailbox, then press Send:",app:"Other mail app",copy:"Copy the message",copied:"Copied!"},
  fr:{hand:"Assemblé à la main",ship:" + livraison",ask:"Commande ici, je te donne le prix de la livraison avant que tu paies.",sub:"Livraison : ",total:"Total : ",left:"En stock : ",out:"Épuisé",less:"En retirer un",more:"En ajouter un",want:"Bonjour ! Je voudrais commander :",
-  need:"Écris d'abord un petit message.",rname:"Ajoute ton nom.",rwhat:"Dis-moi quels articles tu veux annuler.",rsub:"Annuler ma commande",ok:"Ton e-mail est prêt : appuie juste sur Envoyer. Rien ne s'ouvre ? Écris à yaelle20@hotmail.com."}};
+  need:"Écris d'abord un petit message.",rname:"Ajoute ton nom.",rwhat:"Dis-moi quels articles tu veux annuler.",rsub:"Annuler ma commande",ok:"Ton message est prêt. Choisis ta boîte mail, puis appuie sur Envoyer :",app:"Autre appli mail",copy:"Copier le message",copied:"Copié !"}};
 // Onglets : un onglet n'apparaît que s'il contient au moins une création
 const C=[['all','All','Tout'],['excl','Only here!','Exclu site !'],['best','Best sellers','Best-sellers'],['fav','Favourites','Coups de cœur'],['val',"Valentine's Day",'Saint-Valentin'],['east','Easter','Pâques'],['hall','Halloween','Halloween'],['xmas','Christmas','Noël'],['fairy','Fairy world','Monde féerique'],['jewel','Jewellery','Bijoux'],['key','Keychains','Porte-clés'],['resin','Jars and resin','Boîtes et résine'],['food','Tiny treats','Gourmandises']];
 // [photo, onglets, annonce Etsy, nom anglais, nom français, grande case, prix en euros, stock pour les exclus (0 = épuisé)]
@@ -355,20 +356,24 @@ $('bo').onclick=()=>{$('bag').close();$('topic').value='order';$('text').value=[
 for(const d of document.querySelectorAll('dialog')){d.querySelector('.x').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()}}
 const lang=l=>{ L=l;document.documentElement.lang=l;
  for(const e of document.querySelectorAll('[data-fr]')){e.dataset.en??=e.textContent;e.textContent=e.dataset[l]}
- $('en').setAttribute('aria-pressed',l=='en');$('fr').setAttribute('aria-pressed',l=='fr');$('msg').textContent='';{const f=$('fb');f.dataset.enp??=f.placeholder;f.placeholder=f.dataset[l+'p']}document.querySelectorAll('[data-alt]').forEach(e=>{e.dataset.ena??=e.alt;e.alt=l=='fr'?e.dataset.alt:e.dataset.ena});grid();says();show();document.querySelectorAll('.x').forEach(e=>e.setAttribute('aria-label',l=='fr'?'Fermer':'Close')) };
+ $('en').setAttribute('aria-pressed',l=='en');$('fr').setAttribute('aria-pressed',l=='fr');$('msg').textContent='';$('ms').hidden=true;{const f=$('fb');f.dataset.enp??=f.placeholder;f.placeholder=f.dataset[l+'p']}document.querySelectorAll('[data-alt]').forEach(e=>{e.dataset.ena??=e.alt;e.alt=l=='fr'?e.dataset.alt:e.dataset.ena});grid();says();show();document.querySelectorAll('.x').forEach(e=>e.setAttribute('aria-label',l=='fr'?'Fermer':'Close')) };
 const pick=l=>{lang(l);try{localStorage.setItem('pc-lang',l)}catch{}};
 $('en').onclick=()=>pick('en');$('fr').onclick=()=>pick('fr');
-// Ouvre la boîte mail du client avec le message prêt
-const BOX='yaelle20@hotmail.com',write=(sub,rows)=>{location.href=`mailto:${BOX}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(rows.filter(Boolean).join('\r\n'))}`};
+// Le client choisit sa boîte mail, le message est déjà écrit (sur téléphone, l'appli mail s'ouvre aussi toute seule)
+const BOX='yaelle20@hotmail.com',write=(box,sub,rows)=>{const t=rows.filter(Boolean).join('\r\n'),e=encodeURIComponent,m=`mailto:${BOX}?subject=${e(sub)}&body=${e(t)}`,o=$(box);
+ o.innerHTML=`<a target="_blank" rel="noopener">Gmail</a><a target="_blank" rel="noopener">Outlook / Hotmail</a><a>${T[L].app}</a><button type="button">${T[L].copy}</button>`;
+ const[g,h,l,c]=o.children;g.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${BOX}&su=${e(sub)}&body=${e(t)}`;h.href=`https://outlook.live.com/mail/0/deeplink/compose?to=${BOX}&subject=${e(sub)}&body=${e(t)}`;l.href=m;
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(BOX+'\r\n\r\n'+t);c.textContent=T[L].copied}catch{c.textContent=BOX}};
+ o.hidden=false;o.scrollIntoView({block:'nearest'});if(matchMedia('(pointer:coarse)').matches)location.href=m};
 $('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),m=$('msg');
  if(!v('text')){m.className='w bad';m.textContent=T[L].need;return $('text').focus()}
  m.className='w';m.textContent=T[L].ok;
- write('The Purple Cat : '+$('topic').selectedOptions[0].textContent,[v('text').replace(/\n/g,'\r\n'),' ',v('name'),v('insta')&&'Instagram : '+v('insta'),v('fb')&&'Facebook : '+v('fb')])};
-$('rb').onclick=()=>{$('rm').textContent='';$('ret').showModal()};
+ write('ms','The Purple Cat : '+$('topic').selectedOptions[0].textContent,[v('text').replace(/\n/g,'\r\n'),' ',v('name'),v('insta')&&'Instagram : '+v('insta'),v('fb')&&'Facebook : '+v('fb')])};
+$('rb').onclick=()=>{$('rm').textContent='';$('rs').hidden=true;$('ret').showModal()};
 $('rf').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),m=$('rm');
  for(const[i,k]of[['rn','rname'],['ro','rwhat']])if(!v(i)){m.className='w bad';m.textContent=T[L][k];return $(i).focus()}
  m.className='w';m.textContent=T[L].ok;
- write('The Purple Cat : '+T[L].rsub,[T[L].rsub+' : '+v('ro').replace(/\n/g,'\r\n'),' ',v('rn')])};
+ write('rs','The Purple Cat : '+T[L].rsub,[T[L].rsub+' : '+v('ro').replace(/\n/g,'\r\n'),' ',v('rn')])};
 const stars=c=>[0,1,2,3,4].map(i=>`<path transform="translate(${i*38+17} 17)" d="M0-16l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="${c}"/>`).join('');$('stars').innerHTML=stars('#ffd66b');
 let l0=/^fr/i.test(navigator.language)?'fr':'en';try{l0=localStorage.getItem('pc-lang')||l0}catch{}
 lang(l0);
